@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 Ano - Grupo Igapó</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Dancing+Script:wght@600&family=Montserrat:wght@400;600&family=Oswald:wght@500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --blue-dark: #1E3A8A; /* Azul escuro do texto e logo */
+            --blue-light: #0284C7; /* Azul claro dos balões/detalhes */
+            --bg-color: #F8FAFC;
+            --text-main: #334155;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            box-sizing: border-box;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(2, 132, 199, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(2, 132, 199, 0.15) 0%, transparent 40%);
+        }
+
+        .card {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+            border-top: 8px solid var(--blue-light);
+            border-bottom: 8px solid var(--blue-dark);
+        }
+
+        .logo-na-container {
+            width: 100px;
+            height: 100px;
+            background-color: var(--blue-dark);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            border: 4px solid white;
+            box-shadow: 0 0 0 3px var(--blue-dark);
+        }
+
+        .logo-na-text {
+            color: white;
+            font-family: 'Times New Roman', serif;
+            font-size: 2.8rem;
+            font-weight: bold;
+            letter-spacing: -2px;
+        }
+
+        .title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.5rem;
+            color: var(--blue-dark);
+            margin: 0;
+            line-height: 1.1;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: var(--blue-light);
+            margin: 20px 0;
+            line-height: 1.3;
+        }
+
+        .event-box {
+            border: 2px dashed var(--blue-light);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 25px 0;
+            background-color: rgba(2, 132, 199, 0.03);
+        }
+
+        .event-datetime {
+            font-family: 'Fjalla One', sans-serif;
+            font-size: 1.5rem;
+            color: var(--blue-dark);
+            letter-spacing: 2px;
+            margin: 0 0 10px 0;
+            border-bottom: 1px dashed var(--blue-light);
+            padding-bottom: 10px;
+        }
+
+        .event-group {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: var(--blue-dark);
+            margin-top: 10px;
+        }
+
+        .location {
+            font-size: 0.75rem;
+            color: var(--text-main);
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            padding: 0 15px;
+        }
+
+        /* Área do Formulário */
+        .form-section {
+            background: #F1F5F9;
+            padding: 25px 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .form-section h3 {
+            color: var(--blue-dark);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid #CBD5E1;
+            background: #FFFFFF;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--blue-light);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--blue-light);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            font-family: 'Montserrat', sans-serif;
+            margin-bottom: 20px;
+        }
+
+        button:hover {
+            background-color: var(--blue-dark);
+            transform: translateY(-2px);
+        }
+
+        button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        li {
+            background: #FFFFFF;
+            border-left: 4px solid var(--blue-light);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-nome {
+            font-size: 0.85rem;
+            color: var(--blue-dark);
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+
+        .item-comida {
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+            width: auto;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            margin: 0;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    
+    <div class="logo-na-container">
+        <span class="logo-na-text">NA</span>
+    </div>
+    
+    <h1 class="title">1 ANO<br>GRUPO IGAPÓ</h1>
+    
+    <p class="subtitle">Convidamos todos os companheiros e familiares para comemorar o aniversário de 1 ano do Grupo Igapó!</p>
+    
+    <div class="event-box">
+        <div class="event-datetime">01 DE JULHO / 18H00</div>
+        <div class="event-group">GRUPO IGAPÓ</div>
+    </div>
+
+    <div class="location">
+        RUA BELA VISTA, 1101, IGAPÓ, NATAL/RN. NA RUA DA FEIRA DO IGAPÓ NA IGREJA ADVENTISTA DO SÉTIMO DIA
+    </div>
+
+    <div class="form-section">
+        <h3>Lista da Festa Americana 🎈</h3>
+        <input type="text" id="nome" placeholder="Seu Nome" required>
+        <input type="text" id="item" placeholder="Prato doce, salgado ou bebida" required>
+        <button id="btnAdicionar" onclick="adicionarItem()">Confirmar Presença e Item</button>
+        
+        <ul id="listaItens">
+            <li style="justify-content: center; color: #94a3b8; font-size: 0.9rem; border-left: none; background: transparent; box-shadow: none;">Carregando lista...</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // CONFIGURAÇÃO DO BANCO DE DADOS (SUPABASE)
+    // Cole suas chaves abaixo para conectar a lista online
+    // ==========================================
+    const SUPABASE_URL = 'https://wqazdvzmqxnoqerqmkgl.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_gqMMlMcVW5SpsnH_K6kcBQ_pDAcfefs';
+
+    const usarSupabase = SUPABASE_URL.startsWith('http');
+    let _supabase = null;
+
+    if (usarSupabase) {
+        _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    async function carregarLista() {
+        const lista = document.getElementById('listaItens');
+        
+        if (usarSupabase) {
+            // Repare que agora a consulta é feita na nova tabela: itens_festa_igapo
+            const { data, error } = await _supabase
+                .from('itens_festa_igapo')
+                .select('*')
+                .order('created_at', { ascending: true });
+
+            if (error) {
+                lista.innerHTML = '<li style="color: #ef4444;">Erro ao conectar com o banco.</li>';
+                return;
+            }
+            renderizarHTML(data, true);
+        } else {
+            const dadosLocais = JSON.parse(localStorage.getItem('festa_igapo_mock')) || [];
+            renderizarHTML(dadosLocais, false);
+        }
+    }
+
+    function renderizarHTML(dados, isSupabase) {
+        const lista = document.getElementById('listaItens');
+        lista.innerHTML = '';
+        
+        if(dados.length === 0) {
+            lista.innerHTML = '<li style="justify-content: center; color: #94a3b8; font-size: 0.9rem; border: none; background: transparent; box-shadow: none;">A lista está vazia. Adicione o primeiro item!</li>';
+            return;
+        }
+
+        dados.forEach((entrada, index) => {
+            const li = document.createElement('li');
+            const idParaDeletar = isSupabase ? entrada.id : index;
+            
+            li.innerHTML = `
+                <div class="item-info">
+                    <span class="item-nome">${entrada.nome}</span>
+                    <span class="item-comida">${entrada.item}</span>
+                </div>
+                <button class="delete-btn" onclick="removerItem('${idParaDeletar}')">X</button>
+            `;
+            lista.appendChild(li);
+        });
+    }
+
+    async function adicionarItem() {
+        const nomeInput = document.getElementById('nome');
+        const itemInput = document.getElementById('item');
+        const btn = document.getElementById('btnAdicionar');
+        
+        const nome = nomeInput.value.trim();
+        const item = itemInput.value.trim();
+
+        if (!nome || !item) {
+            alert('Por favor, preencha seu nome e o que vai levar.');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerText = 'Salvando...';
+
+        if (usarSupabase) {
+            const { error } = await _supabase.from('itens_festa_igapo').insert([{ nome, item }]);
+            if (error) alert('Erro ao salvar online.');
+        } else {
+            const dadosLocais = JSON.parse(localStorage.getItem('festa_igapo_mock')) || [];
+            dadosLocais.push({ nome, item });
+            localStorage.setItem('festa_igapo_mock', JSON.stringify(dadosLocais));
+        }
+
+        nomeInput.value = '';
+        itemInput.value = '';
+        btn.disabled = false;
+        btn.innerText = 'Confirmar Presença e Item';
+        
+        carregarLista();
+    }
+
+    async function removerItem(id) {
+        if (!confirm('Deseja remover este item da lista?')) return;
+
+        if (usarSupabase) {
+            await _supabase.from('itens_festa_igapo').delete().eq('id', id);
+        } else {
+            const dadosLocais = JSON.parse(localStorage.getItem('festa_igapo_mock')) || [];
+            dadosLocais.splice(id, 1);
+            localStorage.setItem('festa_igapo_mock', JSON.stringify(dadosLocais));
+        }
+        
+        carregarLista();
+    }
+
+    carregarLista();
+</script>
+
+</body>
+</html>
